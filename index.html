@@ -1,0 +1,546 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+
+// Tipos
+interface DivisionStep {
+  description: string;
+  dividendPart: number;
+  divisor: number;
+  quotientDigit: number | null;
+  product: number | null;
+  remainder: number | null;
+  bringDown?: number;
+}
+
+interface DivisionProblem {
+  id: number;
+  level: number;
+  dividend: number;
+  divisor: number;
+  title: string;
+  steps: DivisionStep[];
+  finalQuotient: number;
+  finalRemainder?: number;
+  hasDecimalResult: boolean;
+}
+
+interface CustomAlertProps {
+  message: string;
+  type: 'success' | 'error' | 'info';
+  onClose: () => void;
+}
+
+// Componente de Alerta Personalizado
+const CustomAlert: React.FC<CustomAlertProps> = ({ message, type, onClose }) => {
+  const bgColor = type === 'success' ? 'bg-green-500' : type === 'error' ? 'bg-red-500' : 'bg-blue-500';
+  
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div className={`${bgColor} text-white rounded-lg p-6 max-w-md w-full shadow-xl`}>
+        <p className="text-lg mb-4">{message}</p>
+        <button
+          onClick={onClose}
+          className="w-full bg-white text-gray-800 py-2 px-4 rounded hover:bg-gray-100 transition-colors font-semibold"
+          aria-label="Fechar alerta"
+        >
+          Entendi
+        </button>
+      </div>
+    </div>
+  );
+};
+
+// Dados das atividades de divisão armada
+const divisionProblems: DivisionProblem[] = [
+  // Nível 1: Divisão exata com dividendo decimal e divisor inteiro
+  {
+    id: 1,
+    level: 1,
+    dividend: 7.5,
+    divisor: 3,
+    title: 'Nível 1 - Exemplo 1',
+    steps: [
+      { description: 'Identificar: dividendo = 7,5 e divisor = 3', dividendPart: 7, divisor: 3, quotientDigit: null, product: null, remainder: null },
+      { description: 'Quantas vezes 3 cabe em 7? Cabe 2 vezes', dividendPart: 7, divisor: 3, quotientDigit: 2, product: 6, remainder: 1 },
+      { description: 'Baixar o próximo algarismo (5) após a vírgula', dividendPart: 15, divisor: 3, quotientDigit: null, product: null, remainder: null, bringDown: 5 },
+      { description: 'Colocar vírgula no quociente', dividendPart: 15, divisor: 3, quotientDigit: null, product: null, remainder: null },
+      { description: 'Quantas vezes 3 cabe em 15? Cabe 5 vezes', dividendPart: 15, divisor: 3, quotientDigit: 5, product: 15, remainder: 0 },
+    ],
+    finalQuotient: 2.5,
+    hasDecimalResult: true,
+  },
+  {
+    id: 2,
+    level: 1,
+    dividend: 130.8,
+    divisor: 6,
+    title: 'Nível 1 - Exemplo 2',
+    steps: [
+      { description: 'Identificar: dividendo = 130,8 e divisor = 6', dividendPart: 13, divisor: 6, quotientDigit: null, product: null, remainder: null },
+      { description: 'Quantas vezes 6 cabe em 13? Cabe 2 vezes', dividendPart: 13, divisor: 6, quotientDigit: 2, product: 12, remainder: 1 },
+      { description: 'Baixar o próximo algarismo (0)', dividendPart: 10, divisor: 6, quotientDigit: null, product: null, remainder: null, bringDown: 0 },
+      { description: 'Quantas vezes 6 cabe em 10? Cabe 1 vez', dividendPart: 10, divisor: 6, quotientDigit: 1, product: 6, remainder: 4 },
+      { description: 'Baixar o próximo algarismo (8) após a vírgula', dividendPart: 48, divisor: 6, quotientDigit: null, product: null, remainder: null, bringDown: 8 },
+      { description: 'Colocar vírgula no quociente', dividendPart: 48, divisor: 6, quotientDigit: null, product: null, remainder: null },
+      { description: 'Quantas vezes 6 cabe em 48? Cabe 8 vezes', dividendPart: 48, divisor: 6, quotientDigit: 8, product: 48, remainder: 0 },
+    ],
+    finalQuotient: 21.8,
+    hasDecimalResult: true,
+  },
+  // Nível 2: Divisão com resto
+  {
+    id: 3,
+    level: 2,
+    dividend: 17,
+    divisor: 5,
+    title: 'Nível 2 - Exemplo 1',
+    steps: [
+      { description: 'Identificar: dividendo = 17 e divisor = 5', dividendPart: 17, divisor: 5, quotientDigit: null, product: null, remainder: null },
+      { description: 'Quantas vezes 5 cabe em 17? Cabe 3 vezes', dividendPart: 17, divisor: 5, quotientDigit: 3, product: 15, remainder: 2 },
+      { description: 'Resultado parcial: quociente = 3, resto = 2', dividendPart: 17, divisor: 5, quotientDigit: 3, product: 15, remainder: 2 },
+      { description: 'Continuar: acrescentar zero após a vírgula', dividendPart: 20, divisor: 5, quotientDigit: null, product: null, remainder: null, bringDown: 0 },
+      { description: 'Colocar vírgula no quociente', dividendPart: 20, divisor: 5, quotientDigit: null, product: null, remainder: null },
+      { description: 'Quantas vezes 5 cabe em 20? Cabe 4 vezes', dividendPart: 20, divisor: 5, quotientDigit: 4, product: 20, remainder: 0 },
+    ],
+    finalQuotient: 3.4,
+    finalRemainder: 2,
+    hasDecimalResult: true,
+  },
+  {
+    id: 4,
+    level: 2,
+    dividend: 29,
+    divisor: 4,
+    title: 'Nível 2 - Exemplo 2',
+    steps: [
+      { description: 'Identificar: dividendo = 29 e divisor = 4', dividendPart: 29, divisor: 4, quotientDigit: null, product: null, remainder: null },
+      { description: 'Quantas vezes 4 cabe em 29? Cabe 7 vezes', dividendPart: 29, divisor: 4, quotientDigit: 7, product: 28, remainder: 1 },
+      { description: 'Resultado parcial: quociente = 7, resto = 1', dividendPart: 29, divisor: 4, quotientDigit: 7, product: 28, remainder: 1 },
+      { description: 'Continuar: acrescentar zero após a vírgula', dividendPart: 10, divisor: 4, quotientDigit: null, product: null, remainder: null, bringDown: 0 },
+      { description: 'Colocar vírgula no quociente', dividendPart: 10, divisor: 4, quotientDigit: null, product: null, remainder: null },
+      { description: 'Quantas vezes 4 cabe em 10? Cabe 2 vezes', dividendPart: 10, divisor: 4, quotientDigit: 2, product: 8, remainder: 2 },
+      { description: 'Acrescentar outro zero', dividendPart: 20, divisor: 4, quotientDigit: null, product: null, remainder: null, bringDown: 0 },
+      { description: 'Quantas vezes 4 cabe em 20? Cabe 5 vezes', dividendPart: 20, divisor: 4, quotientDigit: 5, product: 20, remainder: 0 },
+    ],
+    finalQuotient: 7.25,
+    finalRemainder: 1,
+    hasDecimalResult: true,
+  },
+  // Nível 3: Dividendo inteiro e divisor decimal
+  {
+    id: 5,
+    level: 3,
+    dividend: 15,
+    divisor: 0.5,
+    title: 'Nível 3 - Exemplo 1',
+    steps: [
+      { description: 'Identificar: dividendo = 15 e divisor = 0,5', dividendPart: 15, divisor: 0.5, quotientDigit: null, product: null, remainder: null },
+      { description: 'Transformar divisor em inteiro: multiplicar ambos por 10', dividendPart: 150, divisor: 5, quotientDigit: null, product: null, remainder: null },
+      { description: 'Conta equivalente: 150 ÷ 5', dividendPart: 15, divisor: 5, quotientDigit: null, product: null, remainder: null },
+      { description: 'Quantas vezes 5 cabe em 15? Cabe 3 vezes', dividendPart: 15, divisor: 5, quotientDigit: 3, product: 15, remainder: 0 },
+      { description: 'Baixar o zero', dividendPart: 0, divisor: 5, quotientDigit: null, product: null, remainder: null, bringDown: 0 },
+      { description: 'Quantas vezes 5 cabe em 0? Cabe 0 vezes', dividendPart: 0, divisor: 5, quotientDigit: 0, product: 0, remainder: 0 },
+    ],
+    finalQuotient: 30,
+    hasDecimalResult: false,
+  },
+  {
+    id: 6,
+    level: 3,
+    dividend: 8,
+    divisor: 1.6,
+    title: 'Nível 3 - Exemplo 2',
+    steps: [
+      { description: 'Identificar: dividendo = 8 e divisor = 1,6', dividendPart: 8, divisor: 1.6, quotientDigit: null, product: null, remainder: null },
+      { description: 'Transformar divisor em inteiro: multiplicar ambos por 10', dividendPart: 80, divisor: 16, quotientDigit: null, product: null, remainder: null },
+      { description: 'Conta equivalente: 80 ÷ 16', dividendPart: 80, divisor: 16, quotientDigit: null, product: null, remainder: null },
+      { description: 'Quantas vezes 16 cabe em 80? Cabe 5 vezes', dividendPart: 80, divisor: 16, quotientDigit: 5, product: 80, remainder: 0 },
+    ],
+    finalQuotient: 5,
+    hasDecimalResult: false,
+  },
+  // Nível 4: Dividendo e divisor decimais
+  {
+    id: 7,
+    level: 4,
+    dividend: 7.2,
+    divisor: 0.6,
+    title: 'Nível 4 - Exemplo 1',
+    steps: [
+      { description: 'Identificar: dividendo = 7,2 e divisor = 0,6', dividendPart: 7.2, divisor: 0.6, quotientDigit: null, product: null, remainder: null },
+      { description: 'Transformar divisor em inteiro: multiplicar ambos por 10', dividendPart: 72, divisor: 6, quotientDigit: null, product: null, remainder: null },
+      { description: 'Conta equivalente: 72 ÷ 6', dividendPart: 7, divisor: 6, quotientDigit: null, product: null, remainder: null },
+      { description: 'Quantas vezes 6 cabe em 7? Cabe 1 vez', dividendPart: 7, divisor: 6, quotientDigit: 1, product: 6, remainder: 1 },
+      { description: 'Baixar o 2', dividendPart: 12, divisor: 6, quotientDigit: null, product: null, remainder: null, bringDown: 2 },
+      { description: 'Quantas vezes 6 cabe em 12? Cabe 2 vezes', dividendPart: 12, divisor: 6, quotientDigit: 2, product: 12, remainder: 0 },
+    ],
+    finalQuotient: 12,
+    hasDecimalResult: false,
+  },
+  {
+    id: 8,
+    level: 4,
+    dividend: 4.32,
+    divisor: 1.2,
+    title: 'Nível 4 - Exemplo 2',
+    steps: [
+      { description: 'Identificar: dividendo = 4,32 e divisor = 1,2', dividendPart: 4.32, divisor: 1.2, quotientDigit: null, product: null, remainder: null },
+      { description: 'Transformar divisor em inteiro: multiplicar ambos por 10', dividendPart: 43.2, divisor: 12, quotientDigit: null, product: null, remainder: null },
+      { description: 'Conta equivalente: 43,2 ÷ 12', dividendPart: 43, divisor: 12, quotientDigit: null, product: null, remainder: null },
+      { description: 'Quantas vezes 12 cabe em 43? Cabe 3 vezes', dividendPart: 43, divisor: 12, quotientDigit: 3, product: 36, remainder: 7 },
+      { description: 'Baixar o 2 após a vírgula', dividendPart: 72, divisor: 12, quotientDigit: null, product: null, remainder: null, bringDown: 2 },
+      { description: 'Colocar vírgula no quociente', dividendPart: 72, divisor: 12, quotientDigit: null, product: null, remainder: null },
+      { description: 'Quantas vezes 12 cabe em 72? Cabe 6 vezes', dividendPart: 72, divisor: 12, quotientDigit: 6, product: 72, remainder: 0 },
+    ],
+    finalQuotient: 3.6,
+    hasDecimalResult: true,
+  },
+];
+
+// Componente principal da atividade de divisão armada
+export default function DivisaoArmadaActivity() {
+  const [selectedLevel, setSelectedLevel] = useState<number | null>(null);
+  const [currentProblemIndex, setCurrentProblemIndex] = useState(0);
+  const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const [mode, setMode] = useState<'guided' | 'practice'>('guided');
+  const [userAnswer, setUserAnswer] = useState<string>('');
+  const [showAlert, setShowAlert] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
+  const [alertType, setAlertType] = useState<'success' | 'error' | 'info'>('info');
+  const [completedProblems, setCompletedProblems] = useState<number[]>([]);
+  const [showFullSolution, setShowFullSolution] = useState(false);
+
+  const currentProblem = selectedLevel 
+    ? divisionProblems.filter(p => p.level === selectedLevel)[currentProblemIndex]
+    : divisionProblems[currentProblemIndex];
+
+  const currentStep = currentProblem?.steps[currentStepIndex];
+
+  const problemsByLevel = selectedLevel 
+    ? divisionProblems.filter(p => p.level === selectedLevel)
+    : divisionProblems;
+
+  const totalProblems = problemsByLevel.length;
+  const progress = totalProblems > 0 ? ((currentProblemIndex + 1) / totalProblems) * 100 : 0;
+
+  const showAlertMessage = (message: string, type: 'success' | 'error' | 'info' = 'info') => {
+    setAlertMessage(message);
+    setAlertType(type);
+    setShowAlert(true);
+  };
+
+  const handleLevelSelect = (level: number) => {
+    setSelectedLevel(level);
+    setCurrentProblemIndex(0);
+    setCurrentStepIndex(0);
+    setMode('guided');
+    setShowFullSolution(false);
+  };
+
+  const handleNextStep = () => {
+    if (!currentProblem) return;
+
+    if (mode === 'practice' && currentStep) {
+      // Validar resposta do usuário no modo prática
+      const expectedAnswer = currentStep.quotientDigit?.toString() || 
+                            currentStep.product?.toString() || 
+                            currentStep.remainder?.toString();
+      
+      if (userAnswer !== expectedAnswer) {
+        showAlertMessage('Resposta incorreta. Tente novamente! Dica: observe o cálculo cuidadosamente.', 'error');
+        return;
+      }
+    }
+
+    if (currentStepIndex < currentProblem.steps.length - 1) {
+      setCurrentStepIndex(currentStepIndex + 1);
+      setUserAnswer('');
+    } else {
+      // Atividade concluída
+      if (!completedProblems.includes(currentProblem.id)) {
+        setCompletedProblems([...completedProblems, currentProblem.id]);
+      }
+      showAlertMessage(`Parabéns! Você completou esta atividade. Resultado: ${currentProblem.finalQuotient}`, 'success');
+    }
+  };
+
+  const handlePreviousStep = () => {
+    if (currentStepIndex > 0) {
+      setCurrentStepIndex(currentStepIndex - 1);
+      setUserAnswer('');
+    }
+  };
+
+  const handleNextProblem = () => {
+    if (currentProblemIndex < problemsByLevel.length - 1) {
+      setCurrentProblemIndex(currentProblemIndex + 1);
+      setCurrentStepIndex(0);
+      setMode('guided');
+      setShowFullSolution(false);
+      setUserAnswer('');
+    } else {
+      showAlertMessage('Você completou todas as atividades deste nível!', 'success');
+    }
+  };
+
+  const handleBackToLevels = () => {
+    setSelectedLevel(null);
+    setCurrentProblemIndex(0);
+    setCurrentStepIndex(0);
+  };
+
+  const handleTryAlone = () => {
+    setMode('practice');
+    showAlertMessage('Modo prática ativado! Digite sua resposta e clique em "Conferir".', 'info');
+  };
+
+  const handleCheckAnswer = () => {
+    if (!userAnswer) {
+      showAlertMessage('Por favor, digite uma resposta antes de conferir.', 'error');
+      return;
+    }
+    handleNextStep();
+  };
+
+  const handleShowFullSolution = () => {
+    setShowFullSolution(true);
+    setCurrentStepIndex(currentProblem.steps.length - 1);
+  };
+
+  const renderDivisionVisualization = () => {
+    if (!currentProblem || !currentStep) return null;
+
+    return (
+      <div className="bg-white rounded-lg p-6 shadow-lg border-2 border-blue-200">
+        <div className="font-mono text-2xl md:text-3xl leading-relaxed">
+          {/* Visualização simplificada da divisão armada */}
+          <div className="flex flex-col items-start space-y-2">
+            <div className="flex items-center">
+              <span className="mr-4">{currentProblem.dividend.toString().replace('.', ',')}</span>
+              <span className="border-l-2 border-t-2 border-gray-800 pl-4">
+                {currentProblem.divisor.toString().replace('.', ',')}
+              </span>
+            </div>
+            
+            {showFullSolution || currentStepIndex >= 0 ? (
+              <div className="ml-8 mt-4 space-y-2">
+                {currentProblem.steps.slice(0, currentStepIndex + 1).map((step, idx) => (
+                  <div key={idx} className={`text-lg ${idx === currentStepIndex ? 'text-blue-600 font-bold' : 'text-gray-600'}`}>
+                    {step.quotientDigit !== null && step.product !== null && (
+                      <span>{step.quotientDigit} × {step.divisor} = {step.product}, resto = {step.remainder}</span>
+                    )}
+                    {step.bringDown !== undefined && (
+                      <span className="ml-2">(baixando {step.bringDown})</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </div>
+        
+        <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+          <p className="text-lg font-semibold text-blue-800">{currentStep.description}</p>
+        </div>
+      </div>
+    );
+  };
+
+  const renderLevelSelection = () => (
+    <div className="space-y-6">
+      <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-800">
+        Escolha o nível da atividade
+      </h2>
+      
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {[1, 2, 3, 4].map((level) => {
+          const levelProblems = divisionProblems.filter(p => p.level === level);
+          const completedCount = levelProblems.filter(p => completedProblems.includes(p.id)).length;
+          
+          return (
+            <button
+              key={level}
+              onClick={() => handleLevelSelect(level)}
+              className="p-6 bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+              aria-label={`Selecionar nível ${level}`}
+            >
+              <h3 className="text-xl font-bold mb-2">Nível {level}</h3>
+              <p className="text-sm opacity-90">
+                {level === 1 && 'Divisão exata com decimal'}
+                {level === 2 && 'Divisão com resto'}
+                {level === 3 && 'Divisor decimal'}
+                {level === 4 && 'Dividendo e divisor decimais'}
+              </p>
+              <div className="mt-3 text-sm">
+                Progresso: {completedCount}/{levelProblems.length} atividades
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {completedProblems.length > 0 && (
+        <div className="mt-8 p-4 bg-green-50 rounded-lg border-2 border-green-200">
+          <h3 className="text-lg font-bold text-green-800 mb-2">Resumo do seu progresso</h3>
+          <p className="text-green-700">
+            Você completou {completedProblems.length} de {divisionProblems.length} atividades
+          </p>
+        </div>
+      )}
+    </div>
+  );
+
+  const renderActivity = () => {
+    if (!currentProblem) return null;
+
+    return (
+      <div className="space-y-6">
+        {/* Cabeçalho */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
+              {currentProblem.title}
+            </h2>
+            <p className="text-gray-600 mt-1">
+              Atividade {currentProblemIndex + 1} de {totalProblems}
+            </p>
+          </div>
+          
+          <div className="w-full md:w-64">
+            <div className="bg-gray-200 rounded-full h-3">
+              <div 
+                className="bg-blue-500 h-3 rounded-full transition-all duration-300"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Visualização da divisão */}
+        {renderDivisionVisualization()}
+
+        {/* Modo prática - input do usuário */}
+        {mode === 'practice' && currentStep && (
+          <div className="bg-yellow-50 p-4 rounded-lg border-2 border-yellow-300">
+            <label htmlFor="user-answer" className="block text-lg font-semibold text-yellow-800 mb-2">
+              Sua resposta:
+            </label>
+            <input
+              id="user-answer"
+              type="number"
+              step="any"
+              value={userAnswer}
+              onChange={(e) => setUserAnswer(e.target.value)}
+              className="w-full p-3 border-2 border-yellow-400 rounded-lg text-lg focus:border-yellow-600 focus:outline-none"
+              placeholder="Digite sua resposta"
+              aria-label="Sua resposta para esta etapa"
+            />
+          </div>
+        )}
+
+        {/* Botões de controle */}
+        <div className="flex flex-wrap gap-3 justify-center">
+          <button
+            onClick={handlePreviousStep}
+            disabled={currentStepIndex === 0}
+            className="px-6 py-3 bg-gray-500 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-600 transition-colors font-semibold"
+            aria-label="Voltar para etapa anterior"
+          >
+            Voltar
+          </button>
+
+          {mode === 'guided' ? (
+            <button
+              onClick={handleNextStep}
+              className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors font-semibold"
+              aria-label="Próximo passo"
+            >
+              Próximo passo
+            </button>
+          ) : (
+            <button
+              onClick={handleCheckAnswer}
+              className="px-6 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-semibold"
+              aria-label="Conferir resposta"
+            >
+              Conferir
+            </button>
+          )}
+
+          <button
+            onClick={handleTryAlone}
+            disabled={mode === 'practice'}
+            className="px-6 py-3 bg-purple-500 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-purple-600 transition-colors font-semibold"
+            aria-label="Tentar sozinho"
+          >
+            Tentar sozinho
+          </button>
+
+          <button
+            onClick={handleShowFullSolution}
+            className="px-6 py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors font-semibold"
+            aria-label="Ver resolução completa"
+          >
+            Ver resolução
+          </button>
+
+          <button
+            onClick={handleNextProblem}
+            className="px-6 py-3 bg-teal-500 text-white rounded-lg hover:bg-teal-600 transition-colors font-semibold"
+            aria-label="Próximo exemplo"
+          >
+            Próximo exemplo
+          </button>
+
+          <button
+            onClick={handleBackToLevels}
+            className="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors font-semibold"
+            aria-label="Escolher nível"
+          >
+            Escolher nível
+          </button>
+        </div>
+
+        {/* Informação sobre conferência */}
+        {currentStepIndex === currentProblem.steps.length - 1 && (
+          <div className="mt-6 p-4 bg-green-50 rounded-lg border-2 border-green-300">
+            <h3 className="text-lg font-bold text-green-800 mb-2">Conferência do resultado</h3>
+            <p className="text-green-700">
+              {currentProblem.divisor} × {currentProblem.finalQuotient} 
+              {currentProblem.finalRemainder ? ` + ${currentProblem.finalRemainder}` : ''} 
+              = {currentProblem.dividend}
+            </p>
+            <p className="text-sm text-green-600 mt-2">
+              {currentProblem.hasDecimalResult 
+                ? 'Nota: Em divisões com casas decimais, a conferência pode ter pequenas diferenças devido ao arredondamento.'
+                : 'O resultado está correto!'}
+            </p>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 md:p-8">
+      {/* Marca d'água */}
+      <div className="fixed bottom-4 right-4 text-gray-400 text-sm opacity-50 pointer-events-none select-none">
+        SaciSabido
+      </div>
+
+      <div className="max-w-4xl mx-auto">
+        {!selectedLevel ? renderLevelSelection() : renderActivity()}
+      </div>
+
+      {/* Alerta personalizado */}
+      {showAlert && (
+        <CustomAlert
+          message={alertMessage}
+          type={alertType}
+          onClose={() => setShowAlert(false)}
+        />
+      )}
+    </div>
+  );
+}
