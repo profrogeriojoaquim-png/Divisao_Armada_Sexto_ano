@@ -12,6 +12,9 @@
   .header{text-align:center;margin-bottom:24px}
   .header h1{font-size:2rem;margin-bottom:6px}
   .header p{color:#888;font-size:1rem}
+  .progress-wrap{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:6px}
+  .progress-bar{width:220px;height:8px;background:#222;border-radius:6px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,#3b82f6,#8b5cf6);width:0;transition:width .3s}
   .mode-indicator{display:inline-block;margin-top:8px;padding:6px 16px;border-radius:20px;font-size:.85rem;font-weight:600}
   .mode-guided{background:rgba(59,130,246,.18);color:#60a5fa;border:1px solid rgba(59,130,246,.4)}
   .mode-practice{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.4)}
@@ -21,24 +24,24 @@
   .division-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .level-badge{background:rgba(245,158,11,.2);color:#f59e0b;padding:5px 12px;border-radius:6px;font-size:.85rem;font-weight:700}
   .division-expression{font-size:1.5rem;font-family:'Courier New',monospace;font-weight:700}
-  .division-canvas{background:#111;border-radius:12px;padding:20px;min-height:420px;display:flex;justify-content:center;align-items:flex-start;overflow-x:auto}
+  .division-canvas{background:#111;border-radius:12px;padding:20px;min-height:420px;display:flex;justify-content:center;align-items:flex-start}
   .division-svg{width:100%;max-width:520px;height:420px}
   .right-panel{display:flex;flex-direction:column;gap:16px}
   .step-counter{color:#888;font-size:.95rem}
-  .explanation-card{background:#1a1a1a;border-radius:12px;padding:22px;border:1px solid #2a2a2a;min-height:160px}
-  .explanation-title{font-size:1.3rem;font-weight:700;margin-bottom:12px;color:#fff}
-  .explanation-text{font-size:1.05rem;line-height:1.75;color:#d8d8d8}
-  .explanation-text p{margin-bottom:12px}
+  .explanation-card{background:#1a1a1a;border-radius:12px;padding:24px;border:1px solid #2a2a2a;min-height:160px}
+  .explanation-title{font-size:1.4rem;font-weight:700;margin-bottom:14px;color:#fff}
+  .explanation-text{font-size:1.2rem;line-height:1.8;color:#e5e5e5}
+  .explanation-text p{margin-bottom:14px}
   .explanation-text b{color:#fff}
-  .explanation-text .tab{display:inline-block;background:#222;border:1px solid #333;border-radius:6px;padding:2px 8px;font-family:'Courier New',monospace;color:#fbbf24;margin:2px}
-  .feedback-box{margin-top:14px;padding:14px 16px;border-radius:10px;display:none;font-size:1rem;line-height:1.5}
+  .explanation-text .tab{display:inline-block;background:#222;border:1px solid #333;border-radius:6px;padding:3px 10px;font-family:'Courier New',monospace;color:#fbbf24;margin:3px;font-size:1.1rem}
+  .feedback-box{margin-top:14px;padding:14px 16px;border-radius:10px;display:none;font-size:1.05rem;line-height:1.5}
   .feedback-box.active{display:block}
   .feedback-success{background:rgba(16,185,129,.12);border:1px solid #10b981;color:#6ee7b7}
   .feedback-error{background:rgba(239,68,68,.12);border:1px solid #ef4444;color:#fca5a5}
   .feedback-hint{background:rgba(245,158,11,.12);border:1px solid #f59e0b;color:#fcd34d}
   .input-section{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:18px;display:none}
   .input-section.active{display:block}
-  .input-section label{display:block;margin-bottom:8px;font-weight:600;color:#888}
+  .input-section label{display:block;margin-bottom:8px;font-weight:600;color:#888;font-size:1.05rem}
   .input-section input{width:100%;padding:12px;background:#0a0a0a;border:1px solid #444;border-radius:8px;color:#fff;font-size:1.3rem;font-family:'Courier New',monospace;outline:none}
   .input-section input:focus{border-color:#3b82f6}
   .btn-row{display:flex;gap:10px;flex-wrap:wrap}
@@ -57,11 +60,8 @@
   .level-card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:22px;cursor:pointer;transition:all .2s}
   .level-card:hover{border-color:#3b82f6;transform:translateY(-3px)}
   .level-card h3{color:#3b82f6;margin-bottom:8px;font-size:1.25rem}
-  .level-card p{color:#999;font-size:.92rem;line-height:1.5}
-  .level-card .examples{margin-top:10px;font-family:'Courier New',monospace;color:#f59e0b;font-size:.9rem}
-  .progress-wrap{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:6px}
-  .progress-bar{width:220px;height:8px;background:#222;border-radius:6px;overflow:hidden}
-  .progress-fill{height:100%;background:linear-gradient(90deg,#3b82f6,#8b5cf6);width:0;transition:width .3s}
+  .level-card p{color:#999;font-size:.95rem;line-height:1.5}
+  .level-card .examples{margin-top:10px;font-family:'Courier New',monospace;color:#f59e0b;font-size:.95rem}
   .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;justify-content:center;align-items:center;z-index:2000;padding:20px}
   .modal-overlay.active{display:flex}
   .modal-content{background:#1a1a1a;border-radius:14px;padding:28px;max-width:520px;width:100%;border:1px solid #333}
@@ -69,7 +69,7 @@
   .modal-content.info{border-top:4px solid #3b82f6}
   .modal-message{font-size:1.1rem;line-height:1.6;margin-bottom:20px}
   .modal-close{width:100%;padding:12px;background:#3b82f6;color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer}
-  @media(max-width:600px){.header h1{font-size:1.3rem}.division-expression{font-size:1.2rem}.explanation-title{font-size:1.15rem}}
+  @media(max-width:600px){.header h1{font-size:1.3rem}.division-expression{font-size:1.2rem}.explanation-title{font-size:1.15rem}.explanation-text{font-size:1.05rem}}
 </style>
 </head>
 <body>
@@ -141,210 +141,119 @@
 </div>
 
 <script>
-/* ============================================================
-   MOTOR DE REVEAL: cada passo declara o que aparece NA CONTA
-   quando ele for concluído. Nada aparece antes do aluno agir.
-   Tipos de reveal:
-     quotient / quotient-comma : preenche o quociente (à direita da chave)
-     product {value,endCol}    : nova linha de produto + traço (à esquerda)
-     remainder {value,endCol}  : resultado da subtração naquela linha
-     partial {value,endCol}    : baixa dígito -> vira o novo número parcial
-     transform {dividend,divisor}: substitui a conta (divisor decimal)
-   endCol = índice da coluna do último algarismo do dividendo que o
-   número ocupa (contando a vírgula como coluna).
-   ============================================================ */
-const activities = [
-{
-  id:1, level:1, dividend:"7,5", divisor:"3", result:"2,5",
-  steps:[
-    {title:"Identificar dividendo e divisor",
-     text:"Antes de calcular, vamos olhar a conta. O <b>dividendo</b> é <b>7,5</b>: é o número que vamos repartir, e ele fica à <b>esquerda da chave</b>. O <b>divisor</b> é <b>3</b>: é o tamanho de cada parte, e fica à <b>direita da chave</b>. O resultado, chamado <b>quociente</b>, será escrito embaixo do divisor, do lado direito da chave.",
-     hint:"Aponte com o dedo: o que está à esquerda da chave? E à direita?"},
-    {title:"O divisor é inteiro?",
-     text:"Olhe o divisor: ele é <b>3</b>, um número inteiro (não tem vírgula). <b>Ótimo!</b> Quando o divisor é inteiro, não precisamos transformar nada — podemos começar a dividir direto. <br><br><i>Regra de ouro: só multiplicamos dividendo e divisor quando o divisor tiver vírgula.</i>",
-     hint:"Procure vírgula no divisor. Se não houver, siga em frente."},
-    {title:"Formar o primeiro número",
-     text:"Começamos pela <b>esquerda</b> do dividendo. O primeiro algarismo é <b>7</b>. Perguntamos: o 3 cabe no 7? Sim! Então o nosso primeiro número parcial é o <b>7</b> (a parte inteira antes da vírgula).",
-     hint:"Leia o dividendo da esquerda para a direita até formar um número que o divisor consiga dividir."},
-    {title:"Quantas vezes o 3 cabe em 7?",
-     question:"Quantas vezes o 3 cabe em 7, sem passar de 7?",
-     text:"Vamos testar a tabuada do 3:<br><span class='tab'>3 × 1 = 3</span> <span class='tab'>3 × 2 = 6</span> <span class='tab'>3 × 3 = 9</span><br>O 9 passou do 7, então paramos no 6. Logo, o 3 cabe <b>2</b> vezes em 7. Escrevemos <b>2</b> no quociente.",
-     answer:"2", hint:"Pense na tabuada do 3: qual resultado é o maior sem ultrapassar 7?"},
-    {title:"Multiplicar o quociente pelo divisor",
-     question:"Quanto é 2 × 3?",
-     text:"Pegamos o algarismo que acabamos de escrever no quociente (o <b>2</b>) e multiplicamos pelo divisor (3): <b>2 × 3 = 6</b>. Escrevemos esse <b>6 embaixo do 7</b>, bem alinhado, porque ele representa quanto o 2 já 'gastou' do 7.",
-     answer:"6", hint:"Multiplique o dígito do quociente pelo divisor."},
-    {title:"Subtrair",
-     question:"Quanto é 7 − 6?",
-     text:"Agora subtraímos: <b>7 − 6 = 1</b>. Esse <b>1</b> é o que sobrou — chamamos de <b>resto parcial</b>. Ele fica embaixo do 6, abaixo do traço.",
-     answer:"1", hint:"Tire 6 de 7."},
-    {title:"Baixar o próximo algarismo",
-     text:"O resto parcial é <b>1</b>, mas ainda tem algarismo no dividendo! Baixamos o próximo algarismo, que é o <b>5</b>, colocando-o ao lado do 1. Assim formamos o novo número <b>15</b>. <br><br>Atenção: o 5 vem <b>depois da vírgula</b> do dividendo.",
-     hint:"Junte o resto (1) com o próximo algarismo (5)."},
-    {title:"Colocar a vírgula no quociente",
-     text:"Como baixamos um algarismo que estava <b>depois da vírgula</b>, agora o quociente também precisa de uma vírgula. Colocamos a vírgula no quociente. O quociente fica <b>2,</b> — o que vier depois será a parte decimal.",
-     hint:"A vírgula do quociente aparece exatamente quando cruzamos a vírgula do dividendo."},
-    {title:"Quantas vezes o 3 cabe em 15?",
-     question:"Quantas vezes o 3 cabe em 15?",
-     text:"Agora dividimos <b>15</b> por 3. Tabuada do 3: <span class='tab'>3 × 5 = 15</span>. Cabe <b>5</b> vezes, exatamente. Escrevemos <b>5</b> no quociente, depois da vírgula.",
-     answer:"5", hint:"Qual número vezes 3 dá 15?"},
-    {title:"Multiplicar",
-     question:"Quanto é 5 × 3?",
-     text:"Multiplicamos o novo algarismo do quociente (5) pelo divisor (3): <b>5 × 3 = 15</b>. Escrevemos 15 embaixo do 15.",
-     answer:"15", hint:"5 vezes 3."},
-    {title:"Subtrair",
-     question:"Quanto é 15 − 15?",
-     text:"Subtraímos: <b>15 − 15 = 0</b>. Deu <b>zero</b>! Isso significa que a divisão terminou sem sobra — ela é <b>exata</b>.",
-     answer:"0", hint:"Tire 15 de 15."},
-    {title:"Resultado final",
-     text:"Pronto! O quociente é <b>2,5</b> e o resto é <b>0</b>.<br><br><b>Conferência:</b> divisor × quociente = 3 × 2,5 = <b>7,5</b> ✓ (voltou ao dividendo!).<br><br>Significa que 7,5 repartido em 3 partes iguais dá 2,5 em cada parte.",
-     check:true}
-  ]
-},
-{
-  id:2, level:1, dividend:"130,8", divisor:"6", result:"21,8",
-  steps:[
-    {title:"Identificar dividendo e divisor", text:"Dividendo: <b>130,8</b> (esquerda da chave). Divisor: <b>6</b> (direita). O quociente sai embaixo do divisor."},
-    {title:"O divisor é inteiro?", text:"O divisor <b>6</b> é inteiro. Sem transformação. Podemos começar."},
-    {title:"Formar o primeiro número", text:"Pegamos o 1? Não dá (1 < 6). Pegamos <b>13</b> (os dois primeiros). O 6 cabe no 13? Sim. Nosso primeiro número parcial é <b>13</b>."},
-    {title:"Quantas vezes o 6 cabe em 13?", question:"Quantas vezes o 6 cabe em 13, sem passar?",
-     text:"Tabuada do 6: <span class='tab'>6 × 1 = 6</span> <span class='tab'>6 × 2 = 12</span> <span class='tab'>6 × 3 = 18</span>. O 18 passou, então cabe <b>2</b> vezes. Escrevemos 2 no quociente.",
-     answer:"2", hint:"Qual resultado da tabuada do 6 é o maior sem passar de 13?"},
-    {title:"Multiplicar", question:"Quanto é 2 × 6?", text:"<b>2 × 6 = 12</b>. Escrevemos 12 embaixo do 13.", answer:"12", hint:"2 vezes 6."},
-    {title:"Subtrair", question:"Quanto é 13 − 12?", text:"<b>13 − 12 = 1</b>. Resto parcial 1.", answer:"1", hint:"Tire 12 de 13."},
-    {title:"Baixar o próximo algarismo", text:"Baixamos o <b>0</b> ao lado do 1, formando <b>10</b>."},
-    {title:"Quantas vezes o 6 cabe em 10?", question:"Quantas vezes o 6 cabe em 10, sem passar?",
-     text:"<span class='tab'>6 × 1 = 6</span> <span class='tab'>6 × 2 = 12</span>. O 12 passou, cabe <b>1</b> vez. Escrevemos 1 no quociente.",
-     answer:"1", hint:"Tabuada do 6 perto de 10."},
-    {title:"Multiplicar", question:"Quanto é 1 × 6?", text:"<b>1 × 6 = 6</b>. Escrevemos 6 embaixo.", answer:"6", hint:"1 vezes 6."},
-    {title:"Subtrair", question:"Quanto é 10 − 6?", text:"<b>10 − 6 = 4</b>.", answer:"4", hint:"Tire 6 de 10."},
-    {title:"Baixar o 8 e colocar vírgula", text:"Baixamos o <b>8</b> (depois da vírgula) ao lado do 4, formando <b>48</b>. Como cruzamos a vírgula, colocamos <b>vírgula no quociente</b>."},
-    {title:"Quantas vezes o 6 cabe em 48?", question:"Quantas vezes o 6 cabe em 48?",
-     text:"<span class='tab'>6 × 8 = 48</span> — exato! Cabe <b>8</b> vezes. Escrevemos 8 no quociente.",
-     answer:"8", hint:"Qual número vezes 6 dá 48?"},
-    {title:"Resultado final", text:"Quociente: <b>21,8</b>. Resto 0. Divisão exata.<br><b>Conferência:</b> 6 × 21,8 = 130,8 ✓", check:true}
-  ]
-},
-{
-  id:3, level:2, dividend:"17", divisor:"5", result:"3,4",
-  steps:[
-    {title:"Identificar dividendo e divisor", text:"Dividendo <b>17</b>, divisor <b>5</b>. Ambos inteiros."},
-    {title:"Formar o primeiro número", text:"Pegamos o 1? Não (1 < 5). Pegamos <b>17</b> inteiro."},
-    {title:"Quantas vezes o 5 cabe em 17?", question:"Quantas vezes o 5 cabe em 17, sem passar?",
-     text:"<span class='tab'>5 × 3 = 15</span> <span class='tab'>5 × 4 = 20</span>. O 20 passou, cabe <b>3</b> vezes.",
-     answer:"3", hint:"Tabuada do 5 perto de 17."},
-    {title:"Multiplicar", question:"Quanto é 3 × 5?", text:"<b>3 × 5 = 15</b>.", answer:"15", hint:"3 vezes 5."},
-    {title:"Subtrair", question:"Quanto é 17 − 15?", text:"<b>17 − 15 = 2</b>.", answer:"2", hint:"Tire 15 de 17."},
-    {title:"Quociente inteiro e resto", text:"Paramos no quociente inteiro <b>3</b> com resto <b>2</b>.<br><b>Relação:</b> dividendo = divisor × quociente + resto → 17 = 5 × 3 + 2 ✓<br>Regra: o resto (2) é <b>menor</b> que o divisor (5) ✓. Se o resto fosse maior, a divisão estaria errada."},
-    {title:"Quer casas decimais?", text:"Podemos continuar para transformar o resto em casas decimais. Colocamos <b>vírgula no quociente</b> e acrescentamos um <b>0</b> ao lado do resto 2, formando <b>20</b>."},
-    {title:"Quantas vezes o 5 cabe em 20?", question:"Quantas vezes o 5 cabe em 20?",
-     text:"<span class='tab'>5 × 4 = 20</span> — exato! Cabe <b>4</b> vezes.",
-     answer:"4", hint:"Qual número vezes 5 dá 20?"},
-    {title:"Resultado final", text:"Quociente: <b>3,4</b>. Resto 0.<br><b>Conferência:</b> 5 × 3,4 = 17 ✓", check:true}
-  ]
-},
-{
-  id:4, level:2, dividend:"29", divisor:"4", result:"7,25",
-  steps:[
-    {title:"Identificar dividendo e divisor", text:"Dividendo <b>29</b>, divisor <b>4</b>."},
-    {title:"Formar o primeiro número", text:"Pegamos o 2? Não (2 < 4). Pegamos <b>29</b>."},
-    {title:"Quantas vezes o 4 cabe em 29?", question:"Quantas vezes o 4 cabe em 29, sem passar?",
-     text:"<span class='tab'>4 × 7 = 28</span> <span class='tab'>4 × 8 = 32</span>. O 32 passou, cabe <b>7</b> vezes.",
-     answer:"7", hint:"Tabuada do 4 perto de 29."},
-    {title:"Multiplicar", question:"Quanto é 7 × 4?", text:"<b>7 × 4 = 28</b>.", answer:"28", hint:"7 vezes 4."},
-    {title:"Subtrair", question:"Quanto é 29 − 28?", text:"<b>29 − 28 = 1</b>.", answer:"1", hint:"Tire 28 de 29."},
-    {title:"Quociente inteiro e resto", text:"Quociente inteiro <b>7</b>, resto <b>1</b>.<br>Verificação: 29 = 4 × 7 + 1 ✓. Resto (1) < divisor (4) ✓."},
-    {title:"Continuar com casas decimais", text:"Vírgula no quociente e acrescentamos um <b>0</b> ao resto 1, formando <b>10</b>."},
-    {title:"Quantas vezes o 4 cabe em 10?", question:"Quantas vezes o 4 cabe em 10, sem passar?",
-     text:"<span class='tab'>4 × 2 = 8</span> <span class='tab'>4 × 3 = 12</span>. Cabe <b>2</b> vezes.",
-     answer:"2", hint:"Tabuada do 4 perto de 10."},
-    {title:"Multiplicar", question:"Quanto é 2 × 4?", text:"<b>2 × 4 = 8</b>.", answer:"8", hint:"2 vezes 4."},
-    {title:"Subtrair", question:"Quanto é 10 − 8?", text:"<b>10 − 8 = 2</b>.", answer:"2", hint:"Tire 8 de 10."},
-    {title:"Acrescentar outro zero", text:"Ainda tem resto! Acrescentamos <b>mais um 0</b> ao 2, formando <b>20</b>."},
-    {title:"Quantas vezes o 4 cabe em 20?", question:"Quantas vezes o 4 cabe em 20?",
-     text:"<span class='tab'>4 × 5 = 20</span> — exato! Cabe <b>5</b> vezes.",
-     answer:"5", hint:"Qual número vezes 4 dá 20?"},
-    {title:"Resultado final", text:"Quociente: <b>7,25</b>. Resto 0.<br><b>Conferência:</b> 4 × 7,25 = 29 ✓", check:true}
-  ]
-},
-{
-  id:5, level:3, dividend:"15", divisor:"0,5", result:"30",
-  steps:[
-    {title:"Identificar dividendo e divisor", text:"Dividendo <b>15</b>, divisor <b>0,5</b>. Cuidado: o divisor tem vírgula!"},
-    {title:"O divisor tem vírgula — transformar", text:"Não dividimos por número com vírgula direto. O divisor <b>0,5</b> tem <b>1 casa decimal</b>. Para torná-lo inteiro, multiplicamos <b>dividendo e divisor pelo mesmo número (10)</b>. Assim a divisão não muda de resultado — é a mesma quantidade repartida, só escrita diferente."},
-    {title:"Conta equivalente", text:"15 × 10 = <b>150</b> e 0,5 × 10 = <b>5</b>.<br>A conta vira <b>150 ÷ 5</b>. Vamos resolver essa.",
-     reveal:{type:"transform", dividend:"150", divisor:"5"}},
-    {title:"Formar o primeiro número", text:"Pegamos o 1? Não. Pegamos 15? Sim (15 ≥ 5). Primeiro número parcial: <b>15</b>."},
-    {title:"Quantas vezes o 5 cabe em 15?", question:"Quantas vezes o 5 cabe em 15?",
-     text:"<span class='tab'>5 × 3 = 15</span> — exato! Cabe <b>3</b> vezes.",
-     answer:"3", hint:"Qual número vezes 5 dá 15?"},
-    {title:"Multiplicar", question:"Quanto é 3 × 5?", text:"<b>3 × 5 = 15</b>.", answer:"15", hint:"3 vezes 5."},
-    {title:"Subtrair", question:"Quanto é 15 − 15?", text:"<b>15 − 15 = 0</b>.", answer:"0", hint:"Tire 15 de 15."},
-    {title:"Baixar o zero", text:"Baixamos o <b>0</b> que sobrou do 150, formando <b>0</b>."},
-    {title:"Quantas vezes o 5 cabe em 0?", question:"Quantas vezes o 5 cabe em 0?",
-     text:"Qualquer número cabe <b>0</b> vezes em 0. Escrevemos <b>0</b> no quociente.",
-     answer:"0", hint:"Quantas vezes 5 entra em 0?"},
-    {title:"Resultado final", text:"Quociente: <b>30</b>. Resto 0.<br><b>Conferência:</b> 0,5 × 30 = 15 ✓<br>Repare: dividir por 0,5 é o mesmo que multiplicar por 2!", check:true}
-  ]
-},
-{
-  id:6, level:3, dividend:"8", divisor:"1,6", result:"5",
-  steps:[
-    {title:"Identificar dividendo e divisor", text:"Dividendo <b>8</b>, divisor <b>1,6</b>. O divisor tem vírgula."},
-    {title:"Transformar o divisor", text:"O divisor <b>1,6</b> tem 1 casa decimal. Multiplicamos ambos por <b>10</b>: 8 × 10 = <b>80</b> e 1,6 × 10 = <b>16</b>. Conta equivalente: <b>80 ÷ 16</b>.",
-     reveal:{type:"transform", dividend:"80", divisor:"16"}},
-    {title:"Formar o primeiro número", text:"Pegamos o 8? Não (8 < 16). Pegamos <b>80</b>."},
-    {title:"Quantas vezes o 16 cabe em 80?", question:"Quantas vezes o 16 cabe em 80?",
-     text:"Vamos somando de 16 em 16: 16, 32, 48, 64, <b>80</b>. Foram <b>5</b> somas. Então 16 × 5 = 80. Cabe <b>5</b> vezes.",
-     answer:"5", hint:"16 × 5 = ? Conte somando 16 cinco vezes."},
-    {title:"Resultado final", text:"Quociente: <b>5</b>. Resto 0.<br><b>Conferência:</b> 1,6 × 5 = 8 ✓", check:true}
-  ]
-},
-{
-  id:7, level:4, dividend:"7,2", divisor:"0,6", result:"12",
-  steps:[
-    {title:"Identificar dividendo e divisor", text:"Dividendo <b>7,2</b> (1 casa), divisor <b>0,6</b> (1 casa). Ambos têm a mesma quantidade de casas."},
-    {title:"Transformar", text:"Como ambos têm 1 casa decimal, multiplicamos os dois por <b>10</b>: 7,2 × 10 = <b>72</b> e 0,6 × 10 = <b>6</b>. Conta equivalente: <b>72 ÷ 6</b>.",
-     reveal:{type:"transform", dividend:"72", divisor:"6"}},
-    {title:"Formar o primeiro número", text:"Pegamos o <b>7</b>. O 6 cabe no 7? Sim."},
-    {title:"Quantas vezes o 6 cabe em 7?", question:"Quantas vezes o 6 cabe em 7, sem passar?",
-     text:"<span class='tab'>6 × 1 = 6</span> <span class='tab'>6 × 2 = 12</span>. O 12 passou, cabe <b>1</b> vez.",
-     answer:"1", hint:"Tabuada do 6 perto de 7."},
-    {title:"Multiplicar", question:"Quanto é 1 × 6?", text:"<b>1 × 6 = 6</b>.", answer:"6", hint:"1 vezes 6."},
-    {title:"Subtrair", question:"Quanto é 7 − 6?", text:"<b>7 − 6 = 1</b>.", answer:"1", hint:"Tire 6 de 7."},
-    {title:"Baixar o 2", text:"Baixamos o <b>2</b> ao lado do 1, formando <b>12</b>."},
-    {title:"Quantas vezes o 6 cabe em 12?", question:"Quantas vezes o 6 cabe em 12?",
-     text:"<span class='tab'>6 × 2 = 12</span> — exato! Cabe <b>2</b> vezes.",
-     answer:"2", hint:"Qual número vezes 6 dá 12?"},
-    {title:"Resultado final", text:"Quociente: <b>12</b>. Resto 0.<br><b>Conferência:</b> 0,6 × 12 = 7,2 ✓", check:true}
-  ]
-},
-{
-  id:8, level:4, dividend:"4,32", divisor:"1,2", result:"3,6",
-  steps:[
-    {title:"Identificar dividendo e divisor", text:"Dividendo <b>4,32</b> (2 casas), divisor <b>1,2</b> (1 casa). O dividendo tem mais casas."},
-    {title:"Igualar as casas decimais", text:"Para eliminar a vírgula do divisor, multiplicamos ambos por <b>10</b> (o divisor tem 1 casa): 4,32 × 10 = <b>43,2</b> e 1,2 × 10 = <b>12</b>. Conta equivalente: <b>43,2 ÷ 12</b>.",
-     reveal:{type:"transform", dividend:"43,2", divisor:"12"}},
-    {title:"Formar o primeiro número", text:"Pegamos o 4? Não (4 < 12). Pegamos <b>43</b>."},
-    {title:"Quantas vezes o 12 cabe em 43?", question:"Quantas vezes o 12 cabe em 43, sem passar?",
-     text:"<span class='tab'>12 × 3 = 36</span> <span class='tab'>12 × 4 = 48</span>. O 48 passou, cabe <b>3</b> vezes.",
-     answer:"3", hint:"Tabuada do 12 perto de 43."},
-    {title:"Multiplicar", question:"Quanto é 3 × 12?", text:"<b>3 × 12 = 36</b>.", answer:"36", hint:"3 vezes 12."},
-    {title:"Subtrair", question:"Quanto é 43 − 36?", text:"<b>43 − 36 = 7</b>.", answer:"7", hint:"Tire 36 de 43."},
-    {title:"Baixar o 2 e colocar vírgula", text:"Baixamos o <b>2</b> (depois da vírgula) ao lado do 7, formando <b>72</b>. Colocamos <b>vírgula no quociente</b>."},
-    {title:"Quantas vezes o 12 cabe em 72?", question:"Quantas vezes o 12 cabe em 72?",
-     text:"<span class='tab'>12 × 6 = 72</span> — exato! Cabe <b>6</b> vezes.",
-     answer:"6", hint:"Qual número vezes 12 dá 72?"},
-    {title:"Resultado final", text:"Quociente: <b>3,6</b>. Resto 0.<br><b>Conferência:</b> 1,2 × 3,6 = 4,32 ✓", check:true}
-  ]
-}
+const activities=[
+{id:1,level:1,dividend:"7,5",divisor:"3",result:"2,5",
+ steps:[
+  {title:"Identificar dividendo e divisor",text:"O dividendo é <b>7,5</b>: é o número que vamos repartir, e ele fica à <b>esquerda da chave</b>. O divisor é <b>3</b>: é o tamanho de cada parte, e fica à <b>direita da chave</b>. O resultado, chamado <b>quociente</b>, será escrito embaixo do divisor, do lado direito da chave.",hint:"Aponte com o dedo: o que está à esquerda da chave? E à direita?"},
+  {title:"O divisor é inteiro?",text:"Olhe o divisor: ele é <b>3</b>, um número inteiro (não tem vírgula). <b>Ótimo!</b> Quando o divisor é inteiro, não precisamos transformar nada — podemos começar a dividir direto.<br><br><i>Regra de ouro: só multiplicamos dividendo e divisor quando o divisor tiver vírgula.</i>",hint:"Procure vírgula no divisor. Se não houver, siga em frente."},
+  {title:"Formar o primeiro número",text:"Começamos pela <b>esquerda</b> do dividendo. O primeiro algarismo é <b>7</b>. Perguntamos: o 3 cabe no 7? Sim! Então o nosso primeiro número parcial é o <b>7</b> (a parte inteira antes da vírgula).",hint:"Leia o dividendo da esquerda para a direita até formar um número que o divisor consiga dividir."},
+  {title:"Quantas vezes o 3 cabe em 7?",question:"Quantas vezes o 3 cabe em 7, sem passar de 7?",text:"Vamos testar a tabuada do 3:<br><span class='tab'>3 × 1 = 3</span> <span class='tab'>3 × 2 = 6</span> <span class='tab'>3 × 3 = 9</span><br>O 9 passou do 7, então paramos no 6. Logo, o 3 cabe <b>2</b> vezes em 7. Escrevemos <b>2</b> no quociente.",answer:"2",hint:"Pense na tabuada do 3: qual resultado é o maior sem ultrapassar 7?"},
+  {title:"Multiplicar o quociente pelo divisor",question:"Quanto é 2 × 3?",text:"Pegamos o algarismo que acabamos de escrever no quociente (o <b>2</b>) e multiplicamos pelo divisor (3): <b>2 × 3 = 6</b>. Escrevemos esse <b>6 embaixo do 7</b>, bem alinhado, porque ele representa quanto o 2 já 'gastou' do 7.",answer:"6",hint:"Multiplique o dígito do quociente pelo divisor."},
+  {title:"Subtrair",question:"Quanto é 7 − 6?",text:"Agora subtraímos: <b>7 − 6 = 1</b>. Esse <b>1</b> é o que sobrou — chamamos de <b>resto parcial</b>. Ele fica embaixo do 6, abaixo do traço.",answer:"1",hint:"Tire 6 de 7."},
+  {title:"Baixar o próximo algarismo",text:"O resto parcial é <b>1</b>, mas ainda tem algarismo no dividendo! Baixamos o próximo algarismo, que é o <b>5</b>, colocando-o ao lado do 1. Assim formamos o novo número <b>15</b>.<br><br>Atenção: o 5 vem <b>depois da vírgula</b>.",hint:"Junte o resto (1) com o próximo algarismo (5)."},
+  {title:"Colocar a vírgula no quociente",text:"Como baixamos um algarismo que estava <b>depois da vírgula</b>, agora o quociente também precisa de uma vírgula. Colocamos a vírgula no quociente. O quociente fica <b>2,</b> — o que vier depois será a parte decimal.",hint:"A vírgula do quociente aparece exatamente quando cruzamos a vírgula do dividendo."},
+  {title:"Quantas vezes o 3 cabe em 15?",question:"Quantas vezes o 3 cabe em 15?",text:"Agora dividimos <b>15</b> por 3. Tabuada do 3: <span class='tab'>3 × 5 = 15</span>. Cabe <b>5</b> vezes, exatamente. Escrevemos <b>5</b> no quociente, depois da vírgula.",answer:"5",hint:"Pense na tabuada do 3: qual número vezes 3 dá 15?"},
+  {title:"Multiplicar",question:"Quanto é 5 × 3?",text:"Multiplicamos o novo algarismo do quociente (5) pelo divisor (3): <b>5 × 3 = 15</b>. Escrevemos 15 embaixo do 15.",answer:"15",hint:"5 vezes 3."},
+  {title:"Subtrair",question:"Quanto é 15 − 15?",text:"Subtraímos: <b>15 − 15 = 0</b>. Deu <b>zero</b>! Isso significa que a divisão terminou sem sobra — ela é <b>exata</b>.",answer:"0",hint:"Tire 15 de 15."},
+  {title:"Resultado final",text:"Pronto! O quociente é <b>2,5</b> e o resto é <b>0</b>.<br><br><b>Conferência:</b> divisor × quociente = 3 × 2,5 = <b>7,5</b> ✓ (voltou ao dividendo!).<br><br>Significa que 7,5 repartido em 3 partes iguais dá 2,5 em cada parte.",check:true}
+]},
+{id:2,level:1,dividend:"130,8",divisor:"6",result:"21,8",
+ steps:[
+  {title:"Identificar dividendo e divisor",text:"O dividendo é <b>130,8</b> e o divisor é <b>6</b>."},
+  {title:"O divisor é inteiro?",text:"O divisor <b>6</b> é inteiro. Sem transformação. Podemos começar."},
+  {title:"Formar o primeiro número",text:"Pegamos o 1? Não dá (1 < 6). Então pegamos <b>13</b> (os dois primeiros algarismos). O 6 cabe no 13? Sim. Nosso primeiro número parcial é <b>13</b>."},
+  {title:"Quantas vezes o 6 cabe em 13?",question:"Quantas vezes o 6 cabe em 13, sem passar?",text:"Tabuada do 6: <span class='tab'>6 × 1 = 6</span> <span class='tab'>6 × 2 = 12</span> <span class='tab'>6 × 3 = 18</span>. O 18 passou, então cabe <b>2</b> vezes. Escrevemos 2 no quociente.",answer:"2",hint:"Qual resultado da tabuada do 6 é o maior sem passar de 13?"},
+  {title:"Multiplicar",question:"Quanto é 2 × 6?",text:"<b>2 × 6 = 12</b>. Escrevemos 12 embaixo do 13.",answer:"12",hint:"2 vezes 6."},
+  {title:"Subtrair",question:"Quanto é 13 − 12?",text:"<b>13 − 12 = 1</b>. Resto parcial 1.",answer:"1",hint:"Tire 12 de 13."},
+  {title:"Baixar o próximo algarismo",text:"Baixamos o <b>0</b> ao lado do 1, formando <b>10</b>."},
+  {title:"Quantas vezes o 6 cabe em 10?",question:"Quantas vezes o 6 cabe em 10, sem passar?",text:"<span class='tab'>6 × 1 = 6</span> <span class='tab'>6 × 2 = 12</span>. O 12 passou, cabe <b>1</b> vez. Escrevemos 1 no quociente.",answer:"1",hint:"Qual número multiplicado por 6 dá algo próximo de 10, sem passar?"},
+  {title:"Multiplicar",question:"Quanto é 1 × 6?",text:"<b>1 × 6 = 6</b>.",answer:"6",hint:"1 vezes 6."},
+  {title:"Subtrair",question:"Quanto é 10 − 6?",text:"<b>10 − 6 = 4</b>.",answer:"4",hint:"Tire 6 de 10."},
+  {title:"Baixar o 8 e colocar vírgula",text:"Baixamos o <b>8</b> (após a vírgula) ao lado do 4, formando <b>48</b>. Como cruzamos a vírgula, colocamos <b>vírgula no quociente</b>."},
+  {title:"Quantas vezes o 6 cabe em 48?",question:"Quantas vezes o 6 cabe em 48?",text:"<span class='tab'>6 × 8 = 48</span> — exato! Cabe <b>8</b> vezes. Escrevemos 8 no quociente.",answer:"8",hint:"Qual número vezes 6 dá 48?"},
+  {title:"Resultado final",text:"Quociente: <b>21,8</b>. Resto 0. Divisão exata.<br><b>Conferência:</b> 6 × 21,8 = 130,8 ✓",check:true}
+]},
+{id:3,level:2,dividend:"17",divisor:"5",result:"3,4",
+ steps:[
+  {title:"Identificar dividendo e divisor",text:"Dividendo <b>17</b>, divisor <b>5</b>. Ambos inteiros."},
+  {title:"Formar o primeiro número",text:"Pegamos o 1? Não (1 < 5). Pegamos <b>17</b> inteiro."},
+  {title:"Quantas vezes o 5 cabe em 17?",question:"Quantas vezes o 5 cabe em 17, sem passar?",text:"<span class='tab'>5 × 3 = 15</span> <span class='tab'>5 × 4 = 20</span>. O 20 passou, cabe <b>3</b> vezes.",answer:"3",hint:"Tabuada do 5 perto de 17."},
+  {title:"Multiplicar",question:"Quanto é 3 × 5?",text:"<b>3 × 5 = 15</b>.",answer:"15",hint:"3 vezes 5."},
+  {title:"Subtrair",question:"Quanto é 17 − 15?",text:"<b>17 − 15 = 2</b>.",answer:"2",hint:"Tire 15 de 17."},
+  {title:"Quociente inteiro e resto",text:"Paramos no quociente inteiro <b>3</b> com resto <b>2</b>.<br><b>Relação:</b> dividendo = divisor × quociente + resto → 17 = 5 × 3 + 2 ✓<br>Regra: o resto (2) é <b>menor</b> que o divisor (5) ✓. Se o resto fosse maior, a divisão estaria errada."},
+  {title:"Quer casas decimais?",text:"Podemos continuar para transformar o resto em casas decimais. Colocamos <b>vírgula no quociente</b> e acrescentamos um <b>0</b> ao lado do resto 2, formando <b>20</b>."},
+  {title:"Quantas vezes o 5 cabe em 20?",question:"Quantas vezes o 5 cabe em 20?",text:"<span class='tab'>5 × 4 = 20</span> — exato! Cabe <b>4</b> vezes.",answer:"4",hint:"Qual número vezes 5 dá 20?"},
+  {title:"Resultado final",text:"Quociente: <b>3,4</b>. Resto 0.<br><b>Conferência:</b> 5 × 3,4 = 17 ✓",check:true}
+]},
+{id:4,level:2,dividend:"29",divisor:"4",result:"7,25",
+ steps:[
+  {title:"Identificar dividendo e divisor",text:"Dividendo <b>29</b>, divisor <b>4</b>."},
+  {title:"Formar o primeiro número",text:"Pegamos o 2? Não (2 < 4). Pegamos <b>29</b>."},
+  {title:"Quantas vezes o 4 cabe em 29?",question:"Quantas vezes o 4 cabe em 29, sem passar?",text:"<span class='tab'>4 × 7 = 28</span> <span class='tab'>4 × 8 = 32</span>. O 32 passou, cabe <b>7</b> vezes.",answer:"7",hint:"Tabuada do 4 perto de 29."},
+  {title:"Multiplicar",question:"Quanto é 7 × 4?",text:"<b>7 × 4 = 28</b>.",answer:"28",hint:"7 vezes 4."},
+  {title:"Subtrair",question:"Quanto é 29 − 28?",text:"<b>29 − 28 = 1</b>.",answer:"1",hint:"Tire 28 de 29."},
+  {title:"Quociente inteiro e resto",text:"Quociente inteiro <b>7</b>, resto <b>1</b>.<br>Verificação: 29 = 4 × 7 + 1 ✓. Resto (1) < divisor (4) ✓."},
+  {title:"Continuar com casas decimais",text:"Vírgula no quociente e zero ao resto 1, formando <b>10</b>."},
+  {title:"Quantas vezes o 4 cabe em 10?",question:"Quantas vezes o 4 cabe em 10, sem passar?",text:"<span class='tab'>4 × 2 = 8</span> <span class='tab'>4 × 3 = 12</span>. Cabe <b>2</b> vezes.",answer:"2",hint:"Tabuada do 4 perto de 10."},
+  {title:"Multiplicar",question:"Quanto é 2 × 4?",text:"<b>2 × 4 = 8</b>.",answer:"8",hint:"2 vezes 4."},
+  {title:"Subtrair",question:"Quanto é 10 − 8?",text:"<b>10 − 8 = 2</b>.",answer:"2",hint:"Tire 8 de 10."},
+  {title:"Acrescentar outro zero",text:"Ainda tem resto! Acrescentamos <b>mais um 0</b> ao 2, formando <b>20</b>."},
+  {title:"Quantas vezes o 4 cabe em 20?",question:"Quantas vezes o 4 cabe em 20?",text:"<span class='tab'>4 × 5 = 20</span> — exato! Cabe <b>5</b> vezes.",answer:"5",hint:"Qual número vezes 4 dá 20?"},
+  {title:"Resultado final",text:"Quociente: <b>7,25</b>. Resto 0.<br><b>Conferência:</b> 4 × 7,25 = 29 ✓",check:true}
+]},
+{id:5,level:3,dividend:"15",divisor:"0,5",result:"30",
+ steps:[
+  {title:"Problema: divisor com vírgula",text:"Temos 15 ÷ 0,5. O divisor tem vírgula! Precisamos transformá-lo em inteiro antes de dividir."},
+  {title:"Igualar casas decimais",text:"O 0,5 tem 1 casa decimal. O 15 tem 0. Multiplicamos <b>dividendo e divisor pelo mesmo número (10)</b>. Assim a divisão não muda de resultado — é a mesma quantidade repartida, só escrita diferente."},
+  {title:"Conta equivalente",text:"15 × 10 = <b>150</b> e 0,5 × 10 = <b>5</b>.<br>A conta vira <b>150 ÷ 5</b>. Vamos resolver essa.",reveal:{type:"transform",dividend:"150",divisor:"5"}},
+  {title:"Formar o primeiro número",text:"Pegamos o 1? Não. Pegamos 15? Sim (15 ≥ 5). Primeiro número parcial: <b>15</b>."},
+  {title:"Quantas vezes o 5 cabe em 15?",question:"Quantas vezes o 5 cabe em 15?",text:"<span class='tab'>5 × 3 = 15</span> — exato! Cabe <b>3</b> vezes.",answer:"3",hint:"Qual número vezes 5 dá 15?"},
+  {title:"Multiplicar",question:"Quanto é 3 × 5?",text:"<b>3 × 5 = 15</b>.",answer:"15",hint:"3 vezes 5."},
+  {title:"Subtrair",question:"Quanto é 15 − 15?",text:"<b>15 − 15 = 0</b>.",answer:"0",hint:"Tire 15 de 15."},
+  {title:"Baixar o zero",text:"Baixamos o zero que sobrou do 150, formando <b>0</b>."},
+  {title:"Quantas vezes o 5 cabe em 0?",question:"Quantas vezes o 5 cabe em 0?",text:"Qualquer número cabe <b>0</b> vezes em 0. Escrevemos <b>0</b> no quociente.",answer:"0",hint:"Quantas vezes qualquer número cabe em 0?"},
+  {title:"Resultado final",text:"Quociente: <b>30</b>. Resto 0.<br><b>Conferência:</b> 0,5 × 30 = 15 ✓<br>Repare: dividir por 0,5 é o mesmo que multiplicar por 2!",check:true}
+]},
+{id:6,level:3,dividend:"8",divisor:"1,6",result:"5",
+ steps:[
+  {title:"Problema: divisor com vírgula",text:"Temos 8 ÷ 1,6. O divisor 1,6 tem 1 casa decimal."},
+  {title:"Transformar o divisor",text:"O divisor <b>1,6</b> tem 1 casa decimal. Multiplicamos ambos por <b>10</b>: 8 × 10 = <b>80</b> e 1,6 × 10 = <b>16</b>. Conta equivalente: <b>80 ÷ 16</b>.",reveal:{type:"transform",dividend:"80",divisor:"16"}},
+  {title:"Formar o primeiro número",text:"Pegamos o 8? Não (8 < 16). Pegamos <b>80</b>."},
+  {title:"Quantas vezes o 16 cabe em 80?",question:"Quantas vezes o 16 cabe em 80?",text:"Vamos somando de 16 em 16: 16, 32, 48, 64, <b>80</b>. Foram <b>5</b> somas. Então 16 × 5 = 80. Cabe <b>5</b> vezes.",answer:"5",hint:"16 × 5 = ? Conte somando 16 cinco vezes."},
+  {title:"Resultado final",text:"Quociente: <b>5</b>. Resto 0.<br><b>Conferência:</b> 1,6 × 5 = 8 ✓",check:true}
+]},
+{id:7,level:4,dividend:"7,2",divisor:"0,6",result:"12",
+ steps:[
+  {title:"Ambos com vírgula",text:"Dividendo <b>7,2</b> (1 casa) e divisor <b>0,6</b> (1 casa). Ambos têm a mesma quantidade de casas."},
+  {title:"Transformar",text:"Como ambos têm 1 casa decimal, multiplicamos os dois por <b>10</b>: 7,2 × 10 = <b>72</b> e 0,6 × 10 = <b>6</b>. Conta equivalente: <b>72 ÷ 6</b>.",reveal:{type:"transform",dividend:"72",divisor:"6"}},
+  {title:"Formar o primeiro número",text:"Pegamos o <b>7</b>. O 6 cabe no 7? Sim."},
+  {title:"Quantas vezes o 6 cabe em 7?",question:"Quantas vezes o 6 cabe em 7, sem passar?",text:"<span class='tab'>6 × 1 = 6</span> <span class='tab'>6 × 2 = 12</span>. O 12 passou, cabe <b>1</b> vez.",answer:"1",hint:"Tabuada do 6 perto de 7."},
+  {title:"Multiplicar",question:"Quanto é 1 × 6?",text:"<b>1 × 6 = 6</b>.",answer:"6",hint:"1 vezes 6."},
+  {title:"Subtrair",question:"Quanto é 7 − 6?",text:"<b>7 − 6 = 1</b>.",answer:"1",hint:"Tire 6 de 7."},
+  {title:"Baixar o 2",text:"Baixamos o <b>2</b> ao lado do 1, formando <b>12</b>."},
+  {title:"Quantas vezes o 6 cabe em 12?",question:"Quantas vezes o 6 cabe em 12?",text:"<span class='tab'>6 × 2 = 12</span> — exato! Cabe <b>2</b> vezes.",answer:"2",hint:"Qual número vezes 6 dá 12?"},
+  {title:"Resultado final",text:"Quociente: <b>12</b>. Resto 0.<br><b>Conferência:</b> 0,6 × 12 = 7,2 ✓",check:true}
+]},
+{id:8,level:4,dividend:"4,32",divisor:"1,2",result:"3,6",
+ steps:[
+  {title:"Ambos com vírgula",text:"Dividendo <b>4,32</b> (2 casas) e divisor <b>1,2</b> (1 casa). O dividendo tem mais casas."},
+  {title:"Igualar as casas decimais",text:"Multiplicamos ambos por <b>10</b> (para igualar as casas): 4,32 × 10 = <b>43,2</b> e 1,2 × 10 = <b>12</b>. Conta equivalente: <b>43,2 ÷ 12</b>.",reveal:{type:"transform",dividend:"43,2",divisor:"12"}},
+  {title:"Formar o primeiro número",text:"Começamos com <b>43</b> (pois 4 < 12, não dá para dividir)."},
+  {title:"Quantas vezes o 12 cabe em 43?",question:"Quantas vezes o 12 cabe em 43, sem passar?",text:"<span class='tab'>12 × 3 = 36</span> <span class='tab'>12 × 4 = 48</span>. O 48 passou, cabe <b>3</b> vezes.",answer:"3",hint:"Pense: 12×3=36, 12×4=48. Qual fica mais perto de 43 sem passar?"},
+  {title:"Multiplicar",question:"Quanto é 3 × 12?",text:"<b>3 × 12 = 36</b>.",answer:"36",hint:"3 vezes 12."},
+  {title:"Subtrair",question:"Quanto é 43 − 36?",text:"<b>43 − 36 = 7</b>.",answer:"7",hint:"Tire 36 de 43."},
+  {title:"Baixar o 2 e colocar vírgula",text:"Baixamos o <b>2</b> (depois da vírgula) ao lado do 7, formando <b>72</b>. Colocamos <b>vírgula no quociente</b>."},
+  {title:"Quantas vezes o 12 cabe em 72?",question:"Quantas vezes o 12 cabe em 72?",text:"<span class='tab'>12 × 6 = 72</span> — exato! Cabe <b>6</b> vezes.",answer:"6",hint:"Qual número vezes 12 dá 72?"},
+  {title:"Resultado final",text:"Quociente: <b>3,6</b>. Resto 0.<br><b>Conferência:</b> 1,2 × 3,6 = 4,32 ✓",check:true}
+]}
 ];
 
-/* ============================================================
-   REVEALS POR ATIVIDADE (posições de coluna ajustadas)
-   endCol = índice da coluna do último algarismo (vírgula conta)
-   ============================================================ */
-const reveals = {
+// ============================================================
+// REVEALS POR ATIVIDADE - ALINHAMENTO POR COLUNA
+// endCol = índice da coluna do ÚLTIMO algarismo do número
+// A vírgula CONTA como coluna
+// ============================================================
+const reveals={
  1:[null,null,null,
     {type:"quotient",value:"2"},
     {type:"product",value:"6",endCol:0},
@@ -410,11 +319,8 @@ const reveals = {
     {type:"quotient",value:"6"},null]
 };
 
-/* ============================================================
-   ESTADO
-   ============================================================ */
-let currentActivityIndex=0, currentStepIndex=0;
-let practiceMode=false, answeredCorrectly=false, hintGiven=false;
+let currentActivityIndex=0,currentStepIndex=0;
+let practiceMode=false,answeredCorrectly=false,hintGiven=false;
 let completedActivities=[];
 
 function selectLevel(level){
@@ -426,24 +332,24 @@ function selectLevel(level){
   loadActivity();
 }
 function loadActivity(){
-  currentStepIndex=0; practiceMode=false; answeredCorrectly=false; hintGiven=false;
+  currentStepIndex=0;practiceMode=false;answeredCorrectly=false;hintGiven=false;
   const a=activities[currentActivityIndex];
   document.getElementById('levelBadge').textContent=`NÍVEL ${a.level}`;
   document.getElementById('divisionExpression').textContent=`${a.dividend} ÷ ${a.divisor}`;
-  updateMode(); updateProgress(); renderStep();
+  updateMode();updateProgress();renderStep();
 }
 function lastRevealed(){
   const a=activities[currentActivityIndex];
-  if(!practiceMode) return currentStepIndex;           // guiado revela o atual
+  if(!practiceMode)return currentStepIndex;
   const step=a.steps[currentStepIndex];
-  if(step.answer && !answeredCorrectly) return currentStepIndex-1; // esconde resposta
+  if(step.answer&&!answeredCorrectly)return currentStepIndex-1;
   return currentStepIndex;
 }
-function buildState(activity, upTo){
-  let dividend=activity.dividend, divisor=activity.divisor, quotient="", lines=[];
+function buildState(activity,upTo){
+  let dividend=activity.dividend,divisor=activity.divisor,quotient="",lines=[];
   const rv=reveals[activity.id]||[];
-  for(let i=0;i<=upTo && i<activity.steps.length;i++){
-    const r=rv[i]; if(!r) continue;
+  for(let i=0;i<=upTo&&i<activity.steps.length;i++){
+    const r=rv[i];if(!r)continue;
     if(r.type==='transform'){dividend=r.dividend;divisor=r.divisor;}
     else if(r.type==='quotient'){quotient+=r.value;}
     else if(r.type==='quotient-comma'){quotient+=',';}
@@ -451,81 +357,118 @@ function buildState(activity, upTo){
     else if(r.type==='remainder'){const l=lines[lines.length-1];if(l){l.result=r.value;l.rEnd=r.endCol;}}
     else if(r.type==='partial'){const l=lines[lines.length-1];if(l){l.result=r.value;l.rEnd=r.endCol;}}
   }
-  return {dividend,divisor,quotient,lines};
+  return{dividend,divisor,quotient,lines};
 }
 function renderStep(){
-  const a=activities[currentActivityIndex], step=a.steps[currentStepIndex];
+  const a=activities[currentActivityIndex],step=a.steps[currentStepIndex];
   document.getElementById('stepCounter').textContent=`Passo ${currentStepIndex+1} de ${a.steps.length}`;
   document.getElementById('explanationTitle').textContent=step.title;
   hideFeedback();
-
-  const showQuestion = practiceMode && step.answer && !answeredCorrectly;
-  document.getElementById('explanationText').innerHTML =
-    showQuestion ? `<p><b>${step.question}</b></p>` : `<p>${step.text}</p>`;
-
+  const showQuestion=practiceMode&&step.answer&&!answeredCorrectly;
+  document.getElementById('explanationText').innerHTML=showQuestion?`<p><b>${step.question}</b></p>`:`<p>${step.text}</p>`;
   const input=document.getElementById('inputSection');
   const btnCheck=document.getElementById('btnCheck');
   const btnNext=document.getElementById('btnNext');
   const btnHint=document.getElementById('btnHint');
   const btnSol=document.getElementById('btnSolution');
-
   if(showQuestion){
     input.classList.add('active');
     document.getElementById('userAnswer').value='';
-    btnCheck.style.display='inline-block'; btnNext.style.display='none';
+    btnCheck.style.display='inline-block';btnNext.style.display='none';
     btnHint.style.display='inline-block';
-    btnSol.disabled=!hintGiven; btnSol.classList.toggle('active',hintGiven);
+    btnSol.disabled=!hintGiven;btnSol.classList.toggle('active',hintGiven);
     setTimeout(()=>document.getElementById('userAnswer').focus(),80);
   }else{
     input.classList.remove('active');
-    btnCheck.style.display='none'; btnNext.style.display='inline-block';
+    btnCheck.style.display='none';btnNext.style.display='inline-block';
     btnHint.style.display='none';
-    btnSol.disabled=true; btnSol.classList.remove('active');
+    btnSol.disabled=true;btnSol.classList.remove('active');
   }
   drawAccount(a);
 }
+
+// ============================================================
+// RENDERIZAÇÃO DA DIVISÃO ARMADA - ALINHAMENTO PRECISO
+// ============================================================
 function drawAccount(activity){
   const st=buildState(activity,lastRevealed());
   const svg=document.getElementById('divisionSvg');
-  const CW=40, startX=90, topY=120, baseY=200, lineH=95;
+  
+  // Largura fixa por coluna (cada algarismo ou vírgula ocupa 1 coluna)
+  const COL=46;
+  const START_X=70;
+  const TOP_Y=110;
+  const BASE_Y=200;
+  const LINE_H=90;
+  
   const divLen=st.dividend.length;
-  const keyX=startX+divLen*CW+12;
-  const colEndX=c=>startX+(c+1)*CW;
-  let s=`<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0L0 0 0 40" fill="none" stroke="#1e1e1e" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/>`;
-  // dividendo
-  st.dividend.split('').forEach((ch,idx)=>{
-    const col=ch===',';
-    s+=`<text x="${startX+idx*CW+CW/2}" y="${topY}" text-anchor="middle" font-family="Courier New,monospace" font-size="${col?34:46}" font-weight="bold" fill="${col?'#f59e0b':'#fff'}">${ch}</text>`;
-  });
-  // chave
-  s+=`<line x1="${keyX}" y1="${topY-46}" x2="${keyX}" y2="${topY+10}" stroke="#fff" stroke-width="3"/>`;
-  s+=`<line x1="${keyX}" y1="${topY-12}" x2="${keyX+130}" y2="${topY-12}" stroke="#fff" stroke-width="3"/>`;
-  // divisor
-  s+=`<text x="${keyX+14}" y="${topY}" font-family="Courier New,monospace" font-size="46" font-weight="bold" fill="#fff">${st.divisor}</text>`;
-  // quociente (embaixo do divisor)
-  if(st.quotient) s+=`<text x="${keyX+14}" y="${topY+58}" font-family="Courier New,monospace" font-size="46" font-weight="bold" fill="#f59e0b">${st.quotient}</text>`;
-  else s+=`<text x="${keyX+14}" y="${topY+58}" font-family="Courier New,monospace" font-size="40" fill="#3a3a3a">_</text>`;
-  // linhas de subtração
+  const keyX=START_X+divLen*COL+15;
+  const DIVISOR_X=keyX+18;
+  const QUOTIENT_Y=TOP_Y+60;
+  
+  // Função: retorna a posição X do INÍCIO de uma string que termina na coluna endCol
+  function xForEnd(endCol,strLen){
+    return START_X+(endCol-strLen+1)*COL;
+  }
+  // Função: retorna a posição X do FIM (alinhamento à direita) de uma string que termina na coluna endCol
+  function xRightForEnd(endCol){
+    return START_X+(endCol+1)*COL-5;
+  }
+  
+  let s=`<defs><pattern id="g" width="${COL}" height="${COL}" patternUnits="userSpaceOnUse"><path d="M${COL} 0L0 0 0 ${COL}" fill="none" stroke="#1e1e1e" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/>`;
+  
+  // Dividendo (algarismo por algarismo)
+  for(let i=0;i<st.dividend.length;i++){
+    const ch=st.dividend[i];
+    const isComma=ch===',';
+    const fontSize=isComma?32:44;
+    const x=START_X+i*COL+COL/2;
+    s+=`<text x="${x}" y="${TOP_Y}" text-anchor="middle" font-family="Courier New,monospace" font-size="${fontSize}" font-weight="bold" fill="${isComma?'#f59e0b':'#fff'}">${ch}</text>`;
+  }
+  
+  // Chave
+  s+=`<line x1="${keyX}" y1="${TOP_Y-45}" x2="${keyX}" y2="${TOP_Y+15}" stroke="#fff" stroke-width="3"/>`;
+  s+=`<line x1="${keyX}" y1="${TOP_Y-10}" x2="${keyX+140}" y2="${TOP_Y-10}" stroke="#fff" stroke-width="3"/>`;
+  
+  // Divisor
+  s+=`<text x="${DIVISOR_X}" y="${TOP_Y}" font-family="Courier New,monospace" font-size="44" font-weight="bold" fill="#fff">${st.divisor}</text>`;
+  
+  // Quociente
+  if(st.quotient){
+    s+=`<text x="${DIVISOR_X}" y="${QUOTIENT_Y}" font-family="Courier New,monospace" font-size="44" font-weight="bold" fill="#f59e0b">${st.quotient}</text>`;
+  }else{
+    s+=`<text x="${DIVISOR_X}" y="${QUOTIENT_Y}" font-family="Courier New,monospace" font-size="40" fill="#3a3a3a">_</text>`;
+  }
+  
+  // Linhas de subtração
   st.lines.forEach((ln,i)=>{
-    const y=baseY+i*lineH;
-    const px=colEndX(ln.pEnd);
-    s+=`<text x="${px-String(ln.product).length*CW-18}" y="${y}" font-family="Courier New,monospace" font-size="40" fill="#60a5fa">−</text>`;
-    s+=`<text x="${px}" y="${y}" text-anchor="end" font-family="Courier New,monospace" font-size="40" font-weight="bold" fill="#fbbf24">${ln.product}</text>`;
-    const w=String(ln.product).length*CW;
-    s+=`<line x1="${px-w}" y1="${y+12}" x2="${px}" y2="${y+12}" stroke="#fff" stroke-width="2"/>`;
+    const y=BASE_Y+i*LINE_H;
+    const xRight=xRightForEnd(ln.pEnd);
+    const strLen=ln.product.length;
+    const xLeft=xForEnd(ln.pEnd,strLen);
+    
+    // Sinal de menos
+    s+=`<text x="${xLeft-15}" y="${y}" text-anchor="end" font-family="Courier New,monospace" font-size="38" fill="#60a5fa">−</text>`;
+    // Produto
+    s+=`<text x="${xRight}" y="${y}" text-anchor="end" font-family="Courier New,monospace" font-size="40" font-weight="bold" fill="#fbbf24">${ln.product}</text>`;
+    // Linha horizontal
+    s+=`<line x1="${xLeft-5}" y1="${y+12}" x2="${xRight+5}" y2="${y+12}" stroke="#fff" stroke-width="2"/>`;
+    // Resultado
     if(ln.result!=null){
-      const rx=colEndX(ln.rEnd!=null?ln.rEnd:ln.pEnd);
-      s+=`<text x="${rx}" y="${y+52}" text-anchor="end" font-family="Courier New,monospace" font-size="40" font-weight="bold" fill="#fff">${ln.result}</text>`;
+      const rx=xRightForEnd(ln.rEnd!=null?ln.rEnd:ln.pEnd);
+      s+=`<text x="${rx}" y="${y+50}" text-anchor="end" font-family="Courier New,monospace" font-size="40" font-weight="bold" fill="#fff">${ln.result}</text>`;
     }
   });
+  
   svg.innerHTML=s;
 }
+
 function checkAnswer(){
-  const a=activities[currentActivityIndex], step=a.steps[currentStepIndex];
+  const a=activities[currentActivityIndex],step=a.steps[currentStepIndex];
   const val=document.getElementById('userAnswer').value.trim().replace('.',',');
   if(!val){showFeedback('Digite uma resposta antes de conferir.','error');return;}
   if(val===step.answer){
-    answeredCorrectly=true; hintGiven=false;
+    answeredCorrectly=true;hintGiven=false;
     showFeedback('✓ Correto! Veja a explicação completa abaixo.','success');
     renderStep();
   }else{
@@ -550,17 +493,17 @@ function askHint(){
 }
 function revealStep(){
   if(document.getElementById('btnSolution').disabled)return;
-  answeredCorrectly=true; renderStep();
+  answeredCorrectly=true;renderStep();
 }
 function togglePractice(){
-  practiceMode=!practiceMode; answeredCorrectly=false; hintGiven=false;
+  practiceMode=!practiceMode;answeredCorrectly=false;hintGiven=false;
   const b=document.getElementById('btnTryAlone');
   b.classList.toggle('active-mode',practiceMode);
   b.textContent=practiceMode?'📘 Voltar ao Guiado':'🎯 Tentar sozinho';
-  updateMode(); renderStep();
+  updateMode();renderStep();
 }
 function updateMode(){
-  const i=document.getElementById('modeIndicator'); i.style.display='inline-block';
+  const i=document.getElementById('modeIndicator');i.style.display='inline-block';
   if(practiceMode){i.textContent='🎯 Modo Tentar Sozinho';i.className='mode-indicator mode-practice';}
   else{i.textContent='📘 Modo Guiado';i.className='mode-indicator mode-guided';}
 }
