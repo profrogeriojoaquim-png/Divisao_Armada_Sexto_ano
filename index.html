@@ -71,6 +71,7 @@
   .modal-close{width:100%;padding:12px;background:#3b82f6;color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer}
   @media(max-width:600px){.header h1{font-size:1.3rem}.division-expression{font-size:1.2rem}.explanation-title{font-size:1.15rem}.explanation-text{font-size:1.05rem}}
 </style>
+<base target="_blank">
 </head>
 <body>
 <div class="watermark">SaciSabido</div>
@@ -393,73 +394,81 @@ function renderStep(){
 function drawAccount(activity){
   const st=buildState(activity,lastRevealed());
   const svg=document.getElementById('divisionSvg');
-  
-  // Largura fixa por coluna (cada algarismo ou vírgula ocupa 1 coluna)
-  const COL=46;
-  const START_X=70;
-  const TOP_Y=110;
-  const BASE_Y=200;
-  const LINE_H=90;
-  
+
+  const COL=46;        // largura de uma coluna (1 algarismo ou vírgula)
+  const START_X=70;    // X inicial da 1ª coluna
+  const TOP_Y=110;     // linha de base do dividendo/divisor
+  const BASE_Y=200;    // linha de base do 1º produto
+  const LINE_H=90;     // espaçamento vertical entre subtrações
+
   const divLen=st.dividend.length;
-  const keyX=START_X+divLen*COL+15;
-  const DIVISOR_X=keyX+18;
-  const QUOTIENT_Y=TOP_Y+60;
-  
-  // Função: retorna a posição X do INÍCIO de uma string que termina na coluna endCol
-  function xForEnd(endCol,strLen){
-    return START_X+(endCol-strLen+1)*COL;
+  const keyX=START_X+divLen*COL+14;      // traço vertical logo após o último algarismo
+  const DIVISOR_X=keyX+26;               // divisor à direita do traço vertical, SEM sobreposição
+  const LINE_Y=TOP_Y+20;                 // traço horizontal ABAIXO da base dos algarismos
+  const QUOTIENT_Y=TOP_Y+64;             // linha de base do quociente
+
+  // ============================================================
+  // DESENHA UM NÚMERO ALGARISMO POR ALGARISMO.
+  // Cada caractere é centralizado na SUA coluna — o mesmo sistema
+  // usado no dividendo — então o alinhamento é garantido,
+  // independente das métricas da fonte.
+  // endCol = coluna do ÚLTIMO caractere (a vírgula CONTA como coluna)
+  // ============================================================
+  function drawNumber(str,endCol,y,color){
+    let out='';
+    const startCol=endCol-str.length+1;
+    for(let i=0;i<str.length;i++){
+      const col=startCol+i;
+      const x=START_X+col*COL+COL/2;
+      const isComma=str[i]===',';
+      const fontSize=isComma?32:44;
+      out+=`<text x="${x}" y="${y}" text-anchor="middle" font-family="Courier New,monospace" font-size="${fontSize}" font-weight="bold" fill="${isComma?'#f59e0b':color}">${str[i]}</text>`;
+    }
+    return out;
   }
-  // Função: retorna a posição X do FIM (alinhamento à direita) de uma string que termina na coluna endCol
-  function xRightForEnd(endCol){
-    return START_X+(endCol+1)*COL-5;
-  }
-  
+
   let s=`<defs><pattern id="g" width="${COL}" height="${COL}" patternUnits="userSpaceOnUse"><path d="M${COL} 0L0 0 0 ${COL}" fill="none" stroke="#1e1e1e" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/>`;
-  
-  // Dividendo (algarismo por algarismo)
-  for(let i=0;i<st.dividend.length;i++){
-    const ch=st.dividend[i];
-    const isComma=ch===',';
-    const fontSize=isComma?32:44;
-    const x=START_X+i*COL+COL/2;
-    s+=`<text x="${x}" y="${TOP_Y}" text-anchor="middle" font-family="Courier New,monospace" font-size="${fontSize}" font-weight="bold" fill="${isComma?'#f59e0b':'#fff'}">${ch}</text>`;
-  }
-  
-  // Chave
-  s+=`<line x1="${keyX}" y1="${TOP_Y-45}" x2="${keyX}" y2="${TOP_Y+15}" stroke="#fff" stroke-width="3"/>`;
-  s+=`<line x1="${keyX}" y1="${TOP_Y-10}" x2="${keyX+140}" y2="${TOP_Y-10}" stroke="#fff" stroke-width="3"/>`;
-  
-  // Divisor
+
+  // Dividendo (algarismo por algarismo, coluna a coluna)
+  s+=drawNumber(st.dividend,divLen-1,TOP_Y,'#fff');
+
+  // Chave: vertical desce e ultrapassa um pouco o traço horizontal;
+  // o horizontal fica ABAIXO do divisor (formato ocidental: divisor acima da linha)
+  const spanCols=Math.max(st.divisor.length,(st.quotient||'').length,1);
+  const lineEndX=DIVISOR_X+spanCols*COL+8;
+  s+=`<line x1="${keyX}" y1="${TOP_Y-48}" x2="${keyX}" y2="${LINE_Y+8}" stroke="#fff" stroke-width="3"/>`;
+  s+=`<line x1="${keyX}" y1="${LINE_Y}" x2="${lineEndX}" y2="${LINE_Y}" stroke="#fff" stroke-width="3"/>`;
+
+  // Divisor (acima da linha horizontal)
   s+=`<text x="${DIVISOR_X}" y="${TOP_Y}" font-family="Courier New,monospace" font-size="44" font-weight="bold" fill="#fff">${st.divisor}</text>`;
-  
-  // Quociente
+
+  // Quociente (abaixo da linha horizontal)
   if(st.quotient){
     s+=`<text x="${DIVISOR_X}" y="${QUOTIENT_Y}" font-family="Courier New,monospace" font-size="44" font-weight="bold" fill="#f59e0b">${st.quotient}</text>`;
   }else{
     s+=`<text x="${DIVISOR_X}" y="${QUOTIENT_Y}" font-family="Courier New,monospace" font-size="40" fill="#3a3a3a">_</text>`;
   }
-  
+
   // Linhas de subtração
   st.lines.forEach((ln,i)=>{
     const y=BASE_Y+i*LINE_H;
-    const xRight=xRightForEnd(ln.pEnd);
-    const strLen=ln.product.length;
-    const xLeft=xForEnd(ln.pEnd,strLen);
-    
-    // Sinal de menos
-    s+=`<text x="${xLeft-15}" y="${y}" text-anchor="end" font-family="Courier New,monospace" font-size="38" fill="#60a5fa">−</text>`;
-    // Produto
-    s+=`<text x="${xRight}" y="${y}" text-anchor="end" font-family="Courier New,monospace" font-size="40" font-weight="bold" fill="#fbbf24">${ln.product}</text>`;
-    // Linha horizontal
-    s+=`<line x1="${xLeft-5}" y1="${y+12}" x2="${xRight+5}" y2="${y+12}" stroke="#fff" stroke-width="2"/>`;
-    // Resultado
+    const firstCol=ln.pEnd-ln.product.length+1;   // coluna do 1º algarismo do produto
+    const xLeft=START_X+firstCol*COL;             // borda esquerda da 1ª coluna
+    const xRight=START_X+(ln.pEnd+1)*COL;         // borda direita da última coluna
+
+    // Sinal de menos, à esquerda do produto
+    s+=`<text x="${xLeft-12}" y="${y}" text-anchor="end" font-family="Courier New,monospace" font-size="38" fill="#60a5fa">−</text>`;
+    // Produto, algarismo por algarismo (alinhado às colunas do dividendo)
+    s+=drawNumber(ln.product,ln.pEnd,y,'#fbbf24');
+    // Linha horizontal da subtração
+    s+=`<line x1="${xLeft+4}" y1="${y+12}" x2="${xRight-4}" y2="${y+12}" stroke="#fff" stroke-width="2"/>`;
+    // Resultado (ou número parcial baixado), algarismo por algarismo
     if(ln.result!=null){
-      const rx=xRightForEnd(ln.rEnd!=null?ln.rEnd:ln.pEnd);
-      s+=`<text x="${rx}" y="${y+50}" text-anchor="end" font-family="Courier New,monospace" font-size="40" font-weight="bold" fill="#fff">${ln.result}</text>`;
+      const endCol=ln.rEnd!=null?ln.rEnd:ln.pEnd;
+      s+=drawNumber(String(ln.result),endCol,y+50,'#fff');
     }
   });
-  
+
   svg.innerHTML=s;
 }
 
